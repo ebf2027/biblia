@@ -13,6 +13,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as FavoritosRouteImport } from './routes/favoritos'
 import { Route as BuscarRouteImport } from './routes/buscar'
+import { Route as BibliaRouteImport } from './routes/biblia'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BibliaIndexRouteImport } from './routes/biblia.index'
 import { Route as BibliaBookRouteImport } from './routes/biblia.$book'
@@ -38,15 +39,20 @@ const BuscarRoute = BuscarRouteImport.update({
   path: '/buscar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BibliaRoute = BibliaRouteImport.update({
+  id: '/biblia',
+  path: '/biblia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BibliaIndexRoute = BibliaIndexRouteImport.update({
-  id: '/biblia/',
-  path: '/biblia/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => BibliaRoute,
 } as any)
 const BibliaBookRoute = BibliaBookRouteImport.update({
   id: '/$book',
@@ -61,6 +67,7 @@ const LeituraBookChapterRoute = LeituraBookChapterRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/biblia': typeof BibliaRouteWithChildren
   '/buscar': typeof BuscarRoute
   '/favoritos': typeof FavoritosRoute
   '/planos': typeof PlanosRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/biblia': typeof BibliaRouteWithChildren
   '/buscar': typeof BuscarRoute
   '/favoritos': typeof FavoritosRoute
   '/planos': typeof PlanosRoute
@@ -94,6 +102,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/biblia'
     | '/buscar'
     | '/favoritos'
     | '/planos'
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/biblia'
     | '/buscar'
     | '/favoritos'
     | '/planos'
@@ -125,11 +135,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BibliaRoute: typeof BibliaRouteWithChildren
   BuscarRoute: typeof BuscarRoute
   FavoritosRoute: typeof FavoritosRoute
   PlanosRoute: typeof PlanosRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  BibliaIndexRoute: typeof BibliaIndexRoute
   LeituraBookChapterRoute: typeof LeituraBookChapterRoute
 }
 
@@ -163,6 +173,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuscarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/biblia': {
+      id: '/biblia'
+      path: '/biblia'
+      fullPath: '/biblia'
+      preLoaderRoute: typeof BibliaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -172,10 +189,10 @@ declare module '@tanstack/react-router' {
     }
     '/biblia/': {
       id: '/biblia/'
-      path: '/biblia'
+      path: '/'
       fullPath: '/biblia/'
       preLoaderRoute: typeof BibliaIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof BibliaRoute
     }
     '/biblia/$book': {
       id: '/biblia/$book'
@@ -194,13 +211,26 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface BibliaRouteChildren {
+  BibliaBookRoute: typeof BibliaBookRoute
+  BibliaIndexRoute: typeof BibliaIndexRoute
+}
+
+const BibliaRouteChildren: BibliaRouteChildren = {
+  BibliaBookRoute: BibliaBookRoute,
+  BibliaIndexRoute: BibliaIndexRoute,
+}
+
+const BibliaRouteWithChildren =
+  BibliaRoute._addFileChildren(BibliaRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BibliaRoute: BibliaRouteWithChildren,
   BuscarRoute: BuscarRoute,
   FavoritosRoute: FavoritosRoute,
   PlanosRoute: PlanosRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  BibliaIndexRoute: BibliaIndexRoute,
   LeituraBookChapterRoute: LeituraBookChapterRoute,
 }
 export const routeTree = rootRouteImport
