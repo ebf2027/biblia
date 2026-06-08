@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { BOOKS, NEW_TESTAMENT, OLD_TESTAMENT } from "@/lib/bible-books";
 
-export const Route = createFileRoute("/biblia")({
+export const Route = createFileRoute("/biblia/")({
   head: () => ({
     meta: [
       { title: "Bíblia — Antigo e Novo Testamento" },
