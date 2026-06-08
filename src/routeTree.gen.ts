@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as FavoritosRouteImport } from './routes/favoritos'
 import { Route as BuscarRouteImport } from './routes/buscar'
@@ -17,6 +18,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BibliaBookRouteImport } from './routes/biblia.$book'
 import { Route as LeituraBookChapterRouteImport } from './routes/leitura.$book.$chapter'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlanosRoute = PlanosRouteImport.update({
   id: '/planos',
   path: '/planos',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/buscar': typeof BuscarRoute
   '/favoritos': typeof FavoritosRoute
   '/planos': typeof PlanosRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/biblia/$book': typeof BibliaBookRoute
   '/leitura/$book/$chapter': typeof LeituraBookChapterRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/buscar': typeof BuscarRoute
   '/favoritos': typeof FavoritosRoute
   '/planos': typeof PlanosRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/biblia/$book': typeof BibliaBookRoute
   '/leitura/$book/$chapter': typeof LeituraBookChapterRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/buscar': typeof BuscarRoute
   '/favoritos': typeof FavoritosRoute
   '/planos': typeof PlanosRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/biblia/$book': typeof BibliaBookRoute
   '/leitura/$book/$chapter': typeof LeituraBookChapterRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/buscar'
     | '/favoritos'
     | '/planos'
+    | '/sitemap.xml'
     | '/biblia/$book'
     | '/leitura/$book/$chapter'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/buscar'
     | '/favoritos'
     | '/planos'
+    | '/sitemap.xml'
     | '/biblia/$book'
     | '/leitura/$book/$chapter'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/buscar'
     | '/favoritos'
     | '/planos'
+    | '/sitemap.xml'
     | '/biblia/$book'
     | '/leitura/$book/$chapter'
   fileRoutesById: FileRoutesById
@@ -117,11 +129,19 @@ export interface RootRouteChildren {
   BuscarRoute: typeof BuscarRoute
   FavoritosRoute: typeof FavoritosRoute
   PlanosRoute: typeof PlanosRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   LeituraBookChapterRoute: typeof LeituraBookChapterRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/planos': {
       id: '/planos'
       path: '/planos'
@@ -191,6 +211,7 @@ const rootRouteChildren: RootRouteChildren = {
   BuscarRoute: BuscarRoute,
   FavoritosRoute: FavoritosRoute,
   PlanosRoute: PlanosRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   LeituraBookChapterRoute: LeituraBookChapterRoute,
 }
 export const routeTree = rootRouteImport
